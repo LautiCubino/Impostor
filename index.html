@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juego de Roles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Pantalla principal -->
+<div id="pantalla-inicio" class="pantalla activa">
+    <h1>Juego de Roles</h1>
+    <button onclick="mostrarPantalla('pantalla-crear-sala')">Crear sala</button>
+</div>
+
+<!-- Menú de creación -->
+<div id="pantalla-crear-sala" class="pantalla">
+    <h2>Crear Sala</h2>
+    <label>Temática:
+    <select id="tematica">
+        <option value="pueblo">Pueblo</option>
+        <option value="espacio">Espacio</option>
+        <option value="fantasia">Fantasía</option>
+    </select>
+    </label>
+    <label>Cantidad de jugadores:
+    <input type="number" id="cantidad-jugadores" min="3" max="12" value="5">
+    </label>
+    <button onclick="iniciarJuego()">Iniciar Juego</button>
+</div>
+
+<!-- Pantalla roles -->
+<div id="pantalla-roles" class="pantalla">
+    <h2 id="titulo-jugador"></h2>
+    <p id="rol-jugador"></p>
+    <button id="btn-siguiente" onclick="siguienteJugador()">Siguiente</button>
+</div>
+
+<!-- Pantalla votación -->
+<div id="pantalla-votacion" class="pantalla">
+    <h2>Votación</h2>
+    <ul id="lista-votacion"></ul>
+</div>
+
+<!-- Pantalla resultados -->
+<div id="pantalla-resultados" class="pantalla">
+    <h2>Resultados</h2>
+    <p id="resultado-expulsado"></p>
+    <p id="estado-juego"></p>
+    <button id="btn-continuar" onclick="continuarJuego()">Continuar</button>
+    <button id="btn-reiniciar" onclick="reiniciar()">Volver al inicio</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
