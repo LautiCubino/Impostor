@@ -1,8 +1,8 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Arial', sans-serif;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  font-family: 'Arial Black', sans-serif;
+  background: url('pizarra.png') center/cover no-repeat; /* Imagen tipo pizarra */
   color: white;
   text-align: center;
   min-height: 100vh;
@@ -12,45 +12,125 @@ body {
   align-items: center;
 }
 
-h1, h2 {
-  margin-bottom: 20px;
-  text-shadow: 2px 2px 4px #000;
+/* Título estilo neon */
+.titulo-logo {
+  font-size: 60px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 10px red, 0 0 20px red, 0 0 40px red;
+  padding: 20px 40px;
+  display: inline-block;
+  margin-bottom: 40px;
 }
 
-button {
-  background: #ff9800;
+/* Subtítulos */
+.subtitulo {
+  font-size: 35px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 8px red;
+  margin-bottom: 15px;
+}
+
+/* Botones principales */
+.btn-principal {
+  background: red;
+  color: white;
   border: none;
-  padding: 12px 20px;
-  margin-top: 15px;
-  border-radius: 10px;
-  font-size: 16px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 18px;
+  font-weight: bold;
   cursor: pointer;
+  margin: 10px;
   transition: 0.3s;
 }
 
-button:hover {
-  background: #e68900;
+.btn-principal:hover {
+  background: darkred;
+  transform: scale(1.05);
 }
 
+/* --------------Menú crear sala ----------------*/
+.menu {
+  border: 2px solid red;
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+  width: 500px;
+  height: 350px;;
+}
+
+
+/* -------------Pantallas--------------- */
 .pantalla {
   display: none;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 500px;
 }
 
 .pantalla.activa {
   display: flex;
-  animation: fadeIn 0.5s ease-in;
 }
 
+/* -------------Configuración sala-------------*/
+.select-tematica,
+.input-jugadores {
+  font-size: 1rem;
+  padding: 8px;
+  margin: 10px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------Roles------------- */
+.marco {
+  border: 3px solid white;
+  border-radius: 15px;
+  padding: 20px;
+  width: 500px;
+  margin: 20px auto;
+}
+
+.texto-rol {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 10px 0;
+  text-shadow: 0 0 8px red;
+}
+
+/* Avatar circular de cada jugador */
+.avatar,
+.avatar-imagen {
+  display: block;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 0 auto;
+  border: 3px solid white;
+  transition: transform 0.3s;
+}
+
+#btn-mostrar.activo {
+  background-color: red;
+  color: white;
+}
+
+#btn-siguiente.activo {
+  background-color: red;
+}
+
+/* ------------Votación------------- */
 #lista-votacion {
   list-style: none;
   padding: 0;
   width: 100%;
-  max-width: 400px;
+  max-width: 300px;
+  margin: 0 auto;
 }
 
 #lista-votacion li {
@@ -59,7 +139,9 @@ button:hover {
 
 #lista-votacion button {
   width: 100%;
-  padding: 15px;
+  background: red;
+  border: none;
+  padding: 12px;
   border-radius: 12px;
   font-size: 18px;
   font-weight: bold;
@@ -68,24 +150,8 @@ button:hover {
 }
 
 #lista-votacion button:hover {
+  background: darkred;
   transform: scale(1.05);
-}
-
-.rol-animado {
-  font-size: 26px;
-  font-weight: bold;
-  min-height: 40px;
-  margin-top: 20px;
-  text-shadow: 1px 1px 3px #000;
-}
-
-#avatar-jugador {
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-  background-color: gray;
-  margin: 15px auto;
-  transition: all 0.5s ease;
 }
 
 /* Resultados */
@@ -93,6 +159,7 @@ button:hover {
   font-size: 22px;
   font-weight: bold;
   margin-bottom: 15px;
+  text-shadow: 0 0 10px red;
 }
 
 .estado-juego {
@@ -100,10 +167,5 @@ button:hover {
   margin-bottom: 15px;
 }
 
-/* Animaciones */
-@keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
-}
 
 

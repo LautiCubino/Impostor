@@ -52,7 +52,7 @@ function iniciarJuego() {
 
     mostrarPantalla("pantalla-roles");
     document.getElementById("titulo-jugador").textContent = jugadores[jugadorActual];
-    document.getElementById("rol-jugador").textContent = 'Presione "Mostrar rol" para ver su rol';
+    document.getElementById("rol-jugador").textContent = 'Presione "Mostrar" para ver su rol';
     document.getElementById("personaje-jugador").textContent = '';
     document.getElementById("avatar-jugador").style.backgroundColor = colores[jugadorActual % colores.length];
     document.getElementById("btn-mostrar").disabled = false;
@@ -96,7 +96,7 @@ function siguienteJugador() {
     if (jugadorActual < jugadores.length) {
         const rolElemento = document.getElementById("rol-jugador");
         const personajeElemento = document.getElementById("personaje-jugador");
-        rolElemento.textContent = 'Presione "Mostrar rol" para ver su rol';
+        rolElemento.textContent = 'Presione "Mostrar" para ver su rol';
         personajeElemento.textContent = '';
         document.getElementById("btn-siguiente").disabled = true;
         document.getElementById("btn-mostrar").disabled = false;
@@ -144,7 +144,7 @@ function mostrarResultados() {
     if(rolExpulsado === "Impostor") {
         resultado.textContent = `${expulsado} fue expulsado. Era el impostor 😈`;
     } else {
-        resultado.textContent = `${expulsado} fue expulsado. No era impostor ✅`;
+        resultado.textContent = `${expulsado} fue expulsado. No era impostor `;
     }
     resultado.style.color = colores[expulsadoIndex % colores.length];
 

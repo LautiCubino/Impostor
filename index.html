@@ -3,59 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Juego de Roles</title>
+<title>Impostor</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Pantalla principal -->
-  <div id="pantalla-inicio" class="pantalla activa">
-    <h1>Juego de Roles</h1>
-    <button onclick="mostrarPantalla('pantalla-crear-sala')">Crear sala</button>
-  </div>
+<!-- Pantalla principal -->
+<div id="pantalla-inicio" class="pantalla activa">
+    <div class="menu">
+        <h1 class="titulo-logo">Impostor</h1>
+        <p> Hay un mentiroso entre nosotros... </p>
+        <button class="btn-principal" onclick="mostrarPantalla('pantalla-crear-sala')">CREAR SALA</button>
+    </div>
+</div>
 
-  <!-- Menú de creación -->
-  <div id="pantalla-crear-sala" class="pantalla">
-    <h2>Crear Sala</h2>
-    <label>Temática: 
-      <select id="tematica">
-        <option value="futbolista">Futbolista</option>
-        <option value="superheroe">Superhéroe</option>
-        <option value="animales">Animales</option>
-      </select>
-    </label>
-    <label>Cantidad de jugadores: 
-      <input type="number" id="cantidad-jugadores" min="3" max="12" value="5">
-    </label>
-    <button onclick="iniciarJuego()">Iniciar Juego</button>
-  </div>
+<!-- Menú de creación -->
+<div id="pantalla-crear-sala" class="pantalla">
+    <div class="menu">
+        <h2 class="subtitulo">TEMÁTICA</h2>
+        <select id="tematica" class="select-tematica">
+            <option value="futbolista">Futbolistas</option>
+            <option value="superheroe">Superhéroes</option>
+            <option value="animales">Animales</option>
+        </select>
 
-  <!-- Pantalla roles -->
-  <div id="pantalla-roles" class="pantalla">
-    <h2 id="titulo-jugador"></h2>
-    <div id="avatar-jugador"></div>
-    <p id="rol-jugador" class="rol-animado">Presione "Mostrar rol" para ver su rol</p>
-    <p id="personaje-jugador" class="rol-animado"></p>
-    <button id="btn-mostrar" onclick="mostrarRol()">Mostrar rol</button>
-    <button id="btn-siguiente" onclick="siguienteJugador()" disabled>Siguiente</button>
-  </div>
+        <h2 class="subtitulo">JUGADORES</h2>
+        <input type="number" id="cantidad-jugadores" min="3" max="12" value="4" class="input-jugadores">
+        <button class="btn-principal" onclick="iniciarJuego()">Iniciar Juego</button>
+    </div>
+</div>
 
-  <!-- Pantalla votación -->
-  <div id="pantalla-votacion" class="pantalla">
-    <h2>Votación</h2>
-    <ul id="lista-votacion"></ul>
-  </div>
+<!-- Pantalla roles -->
+<div id="pantalla-roles" class="pantalla">
+    <h2 id="titulo-jugador" class="subtitulo"></h2>
+    <div class="marco">
+        <div id="avatar-jugador" class="avatar">
+            <img class="avatar-imagen" src="circle-user.svg" alt="Avatar">
+        </div>
+        <p id="rol-jugador" class="texto-rol">Presione "Mostrar" para ver su rol</p>
+        <p id="personaje-jugador" class="texto-rol"></p>
+    </div>
+    <div class="botones-roles">
+        <button id="btn-mostrar" class="btn-principal" onclick="mostrarRol()">MOSTRAR</button>
+        <button id="btn-siguiente" class="btn-principal" onclick="siguienteJugador()" disabled>SIGUIENTE</button>
+    </div>
+</div>
 
-  <!-- Pantalla resultados -->
-  <div id="pantalla-resultados" class="pantalla">
-    <h2>Resultados</h2>
+<!-- Pantalla votación -->
+<div id="pantalla-votacion" class="pantalla">
+    <div class="marco">
+        <h2 class="subtitulo">VOTACIÓN</h2>
+        <ul id="lista-votacion"></ul>
+    </div>
+</div>
+
+<!-- Pantalla resultados -->
+<div id="pantalla-resultados" class="pantalla">
+    <h2 class="subtitulo">RESULTADOS</h2>
     <div id="resultado-expulsado" class="resultado-expulsado"></div>
     <div id="estado-juego" class="estado-juego"></div>
-    <button id="btn-continuar" onclick="continuarJuego()">Continuar</button>
-    <button id="btn-reiniciar" onclick="reiniciar()">Volver al inicio</button>
-  </div>
+    <button id="btn-continuar" class="btn-principal" onclick="continuarJuego()">Continuar</button>
+    <button id="btn-reiniciar" class="btn-principal" onclick="reiniciar()">Volver al inicio</button>
+</div>
 
 <script src="script.js"></script>
 </body>
 </html>
-
-
