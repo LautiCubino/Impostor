@@ -5,8 +5,9 @@ body {
   background: linear-gradient(135deg, #1e3c72, #2a5298);
   color: white;
   text-align: center;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
@@ -104,4 +105,5 @@ button:hover {
   from {opacity: 0;}
   to {opacity: 1;}
 }
+
 
